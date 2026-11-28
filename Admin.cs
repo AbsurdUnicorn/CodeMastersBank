@@ -10,9 +10,9 @@ public class Admin : User
     {
         Console.WriteLine("Skapa ny användare:\n");
         Console.Write("Skriv in nytt användarnamn: ");
-        string userUsername = Console.ReadLine();
+        string userUsername = Console.ReadLine(); 
 
-        
+        string newUserPincode = "";
 
         while (true)
         {
@@ -28,15 +28,29 @@ public class Admin : User
             }
             else
             {
-                string newUserPincode = userPincodeCheck2;
+                newUserPincode += userPincodeCheck2;
                 Console.WriteLine("Användare skapad!\n");
                 Console.WriteLine("Tryck ENTER för att fortstätta");
                 Console.ReadKey();
                 break;
             }
         }
-        new Customer()
+        Customer customer = new Customer(userUsername, newUserPincode);
 
+    }
+    
+    private bool IfUsernameExists(string userUsername)
+    {
+        foreach(User u in users)
+        {
+            if(u.Username == userUsername)
+            {
+                Console.WriteLine("Användarnamn upptaget!");
+                return true;
+            }
+            
+        }
+        return false;
     }
     private void AddAdmin()
     {
