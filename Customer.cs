@@ -104,6 +104,9 @@ public class Customer : User
     }
     public void ViewAccounts()
     {
-
+        foreach(BankAccount b in accounts)
+        {
+            Console.WriteLine(b);
+        }
     }
 }
