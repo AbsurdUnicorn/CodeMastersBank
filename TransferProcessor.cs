@@ -2,8 +2,8 @@ namespace CodeMastersBank;
 
 public class TransferProcessor
 {
-    public Queue<Transfer> transfers = new Queue<Transfer>();
-    public Timer timer;
+    private Queue<Transfer> transfers = new Queue<Transfer>();
+    private Timer timer;
 
     public static void AddTransfer()
     {
