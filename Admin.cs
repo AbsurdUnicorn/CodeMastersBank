@@ -4,15 +4,47 @@ namespace CodeMastersBank;
 
 public class Admin : User
 {
-    private List<User> users = new List<User>();
-    
-    public void AddCustomer()
-    {
-        Console.WriteLine("Skapa ny användare:\n");
-        Console.Write("Skriv in nytt användarnamn: ");
-        string userUsername = Console.ReadLine(); 
 
-        string newUserPincode = "";
+    private List<User> _users;
+    private BankAccountRegistry _bankAccountRegistry;
+
+    private decimal _interestRate;
+    
+    public Admin(string username, string pincode, BankAccountRegistry bankAccountRegistry, List<User> users, decimal interestRate)
+        :base(username, pincode)
+    {
+        _bankAccountRegistry = bankAccountRegistry;
+        _users = users;
+        _interestRate = interestRate;
+    }
+    public User AddUser()
+    {
+        string userUsername;
+
+        Console.WriteLine("Skapa ny användare:\n");
+        while (true)
+        {
+
+            Console.Write("Skriv in nytt användarnamn: ");
+
+            userUsername = Console.ReadLine();
+
+            bool usernameCheck = IfUsernameExists(userUsername);
+
+            if (usernameCheck)
+            {
+                Console.WriteLine("Användarnamn Upptaget! Försök igen.");
+            }
+            else
+            {
+                break;
+            }
+
+        }
+
+
+
+        string newUserPincode;
 
         while (true)
         {
@@ -28,24 +60,30 @@ public class Admin : User
             }
             else
             {
-                newUserPincode += userPincodeCheck2;
+                newUserPincode = userPincodeCheck2;
                 Console.WriteLine("Användare skapad!\n");
                 Console.WriteLine("Tryck ENTER för att fortstätta");
                 Console.ReadKey();
                 break;
             }
         }
-        Customer customer = new Customer(userUsername, newUserPincode);
+        User user = new User(userUsername, newUserPincode);
+    }
+    public void AddCustomer()
+    {
+        AddUser();
+        
+        _users.Add(new Customer(userUsername, newUserPincode, _bankAccountRegistry, _users));
 
     }
     
     private bool IfUsernameExists(string userUsername)
     {
-        foreach(User u in users)
+        foreach(User u in _users)
         {
             if(u.Username == userUsername)
             {
-                Console.WriteLine("Användarnamn upptaget!");
+                
                 return true;
             }
             

@@ -4,9 +4,9 @@ using System.Text;
 
 namespace CodeMastersBank
 {
-    internal class BankAccountRegistry
+    public class BankAccountRegistry
     {
-        static private List<BankAccount> UserBankAccounts = new List<BankAccount>();
+        public List<BankAccount> UserBankAccounts = new List<BankAccount>();
 
         public bool AccountNumberControl(string temporaryAccountnumber)
         {
@@ -19,6 +19,27 @@ namespace CodeMastersBank
 
             }
             return false;
+        }
+        public string AccountNumberGenerator()
+        {
+            while (true)
+            {
+                Random random = new Random();
+                int randomAccountNumber = random.Next(100000, 1000000);
+
+                string accountNumber = randomAccountNumber.ToString();
+
+                bool control = AccountNumberControl(accountNumber);
+
+                if (!control)
+                {
+                    return accountNumber;
+                }
+            }
+            
+            
+
+            
         }
 
 

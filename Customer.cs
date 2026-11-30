@@ -4,24 +4,91 @@ namespace CodeMastersBank;
 
 public class Customer : User
 {
-    private List<BankAccount> accounts = new List<BankAccount>();
+    public List<BankAccount> accounts = new List<BankAccount>();
 
-   
+    private BankAccountRegistry _bankAccountRegistry;
+
+    private decimal _interestRate;
     
-    public Customer()
+    public Customer(string username, string pincode, BankAccountRegistry bankAccountRegistry, decimal interestRate)
         :base(username, pincode)
     {
-        BankAccount account1 = new BankAccount();
+        _bankAccountRegistry = bankAccountRegistry;
+        _interestRate = interestRate;
+        
     }
-    
+
     private void OpenAccount()
     {
         Console.WriteLine("Skapa konto: ");
 
+        int choice = 0;
         while (true)
         {
-            switch
+            Console.WriteLine($"Vilken kontotyp vill du skapa?\n 1: SavingsAccount |0: Avsluta");
+
+            if (!int.TryParse(Console.ReadLine(), out choice))
+            {
+                Console.WriteLine("Ogiltig val! Försök igen.");
+            }
+            else if(choice != 1 && choice != 0) 
+            {
+                Console.WriteLine("Ogiltigt alternativ! Försök igen");
+            }
+            else
+            {
+                break;
+            }
         }
+
+
+
+            switch (choice)
+            {
+                case 1:
+                    {
+
+                        CreateSavingsAccount();
+
+
+
+                        break;
+                    }
+                case 0:
+                    {
+                        Console.WriteLine("Tryck ENTER för att avsluta.");
+                        Console.ReadKey();
+                        return;
+                    }
+                default:
+                    {
+                        break;
+                    }
+            }
+
+        
+    }
+    
+    public void CreateSavingsAccount()
+    {
+        
+        decimal balance = 0;
+
+        string accountNumber = _bankAccountRegistry.AccountNumberGenerator();
+
+        Console.Write("Välj namn för sparkontot: ");
+        string accountName = Console.ReadLine();
+
+        Console.WriteLine("Välj valuta för kontot: ");
+        string currency = Console.ReadLine();
+
+        SavingsAccount savingsAccount = new SavingsAccount(accountName, balance, currency, accountNumber, _interestRate);
+
+        accounts.Add(savingsAccount);
+
+        _bankAccountRegistry.UserBankAccounts.Add(savingsAccount);
+
+
     }
     public void WithDraw()
     {
