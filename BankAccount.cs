@@ -7,12 +7,12 @@ public class BankAccount
     // Private setter for Balance to prevent external modification
     public decimal Balance { get; private set; }
     public string Currency { get; set; }
-    public string AccountNumber { get; set; }
+    public int AccountNumber { get; set; }
 
 
     // Constructor
     public BankAccount(string name, decimal balance,
-                       string currency, string accountNumber)
+                       string currency, int accountNumber)
     {
         Name = name;
         Balance = balance;

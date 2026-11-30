@@ -8,7 +8,7 @@ public class SavingsAccount : BankAccount
 
     
     public SavingsAccount(string name, decimal balance,
-                          string currency, string accountNumber,
+                          string currency, int accountNumber,
                           decimal interestRate)
         : base(name, balance, currency, accountNumber)
     {
