@@ -147,10 +147,17 @@ public class Admin : User
     }
     public void ViewAllUsers()
     {
-
+        foreach(User u in _users)
+        {
+            Console.WriteLine(u);
+        }
     }
     public User FindUser(User user)
     {
         return user;
+    }
+    public override string ToString()
+    {
+        return $"User ID: {UserId}\nAnvändarnamn: {Username}\nRoll: Admin\n";
     }
 }

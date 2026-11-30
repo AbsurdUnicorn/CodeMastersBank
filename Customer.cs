@@ -109,4 +109,8 @@ public class Customer : User
             Console.WriteLine(b);
         }
     }
+    public override string ToString()
+    {
+        return $"User ID: {UserId}\nAnvändarnamn: {Username}\nRoll: Admin\n";
+    }
 }
