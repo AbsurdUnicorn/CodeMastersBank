@@ -6,6 +6,8 @@ public class Customer : User
 {
     public List<BankAccount> accounts = new List<BankAccount>();
 
+    List<Loan> loans = new List<Loan>();
+
     private BankAccountRegistry _bankAccountRegistry;
 
     private decimal _interestRate;
@@ -84,11 +86,30 @@ public class Customer : User
 
         SavingsAccount savingsAccount = new SavingsAccount(accountName, balance, currency, accountNumber, _interestRate);
 
-        accounts.Add(savingsAccount);
+        RegisterAccount(savingsAccount);
 
-        _bankAccountRegistry.UserBankAccounts.Add(savingsAccount);
+    }
+    public void CreateAccount(string currency)
+    {
+        decimal balance = 0;
+
+        string accountNumber = _bankAccountRegistry.AccountNumberGenerator();
+
+        Console.Write("Välj namn för bankkontot: ");
+        string accountName = Console.ReadLine();
 
 
+
+        BankAccount bankAccount = new BankAccount(accountName, balance, currency, accountNumber);
+
+        RegisterAccount(bankAccount);
+    }
+
+    private void RegisterAccount(BankAccount account)
+    {
+        accounts.Add(account);
+
+        _bankAccountRegistry.UserBankAccounts.Add(account);
     }
     public void WithDraw()
     {
@@ -102,7 +123,7 @@ public class Customer : User
     {
 
     }
-    public void ViewAccounts()
+    public void ShowAccounts()
     {
         foreach(BankAccount b in accounts)
         {

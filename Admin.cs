@@ -152,14 +152,13 @@ public class Admin : User
             Console.WriteLine(u);
         }
     }
-    public User FindUser()
+    public User? FindUser()
     {
         Console.Write("Sök användare - Ange User ID: ");
         Console.WriteLine();
         Console.WriteLine("Eller tryck 0 för att avsluta ");
         int searchedUserId;
 
-        int foundUser;
 
         while (true)
         {
@@ -170,7 +169,7 @@ public class Admin : User
                 {
                     Console.WriteLine("Tryck ENTER för att avsluta");
                     Console.ReadKey();
-                    Environment.Exit(0);
+                    return null;
                 }
                 foreach(User u in _users)
                 {
@@ -181,6 +180,7 @@ public class Admin : User
                         return u;
                         
                     }
+
 
                 }
                 Console.WriteLine("Användar ID kunde inte hittas. Försök igen.");
