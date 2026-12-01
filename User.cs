@@ -29,7 +29,7 @@ public abstract class User
 
     public override string ToString()
     {
-        return $"User ID: {_userId}\nAnvändarnamn: {Username}\nRoll: User\n";
+        return $"User ID: {_userId}\nAnvändarnamn: {Username}\nRoll: Användare\n";
     }
 }
 

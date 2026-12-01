@@ -123,15 +123,60 @@ public class Customer : User
     {
 
     }
+    public void ViewAccount()
+    {
+        if (accounts.Count == 0)
+        {
+            Console.WriteLine("Det finns tyvärr inga konton att visa.");
+            Console.ReadLine();
+            return;
+        }
+
+        Console.WriteLine($"Välj konto:\n");
+        ShowAccounts();
+
+        while (true)
+        {
+
+
+            if (int.TryParse(Console.ReadLine(), out int chosenAccount))
+            {
+                int correctIndex = chosenAccount - 1;
+                
+                if(correctIndex < 0 || correctIndex >= accounts.Count)
+                {
+                    Console.WriteLine("Det finns ej något konto med det numret");
+                }
+                else
+                {
+                    BankAccount bankAccount = accounts[correctIndex];
+                    Console.WriteLine(bankAccount);
+                    Console.WriteLine();
+                    Console.WriteLine("Tryck ENTER för att avsluta.");
+                    Console.ReadLine();
+                    break;
+                }
+            }
+            else
+            {
+                Console.WriteLine("Ogiltig siffra. Försök igen");
+            }
+        }
+        
+
+    }
     public void ShowAccounts()
     {
+        int accountNumberCounter = 1;
+        
         foreach(BankAccount b in accounts)
         {
-            Console.WriteLine(b);
+            Console.WriteLine($"{accountNumberCounter}:{b.Name} - {b.Balance}{b.Currency}");
+            accountNumberCounter++;
         }
     }
     public override string ToString()
     {
-        return $"User ID: {UserId}\nAnvändarnamn: {Username}\nRoll: Admin\n";
+        return $"User ID: {UserId}\nAnvändarnamn: {Username}\nRoll: Kund\n";
     }
 }

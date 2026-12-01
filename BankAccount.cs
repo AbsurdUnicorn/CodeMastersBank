@@ -44,4 +44,9 @@ public class BankAccount
         Balance -= amount;
         return true;
     }
+    public override string ToString()
+    {
+
+        return $"{Name} - {Balance}{Currency}: {AccountNumber}\n";
+    }
 }
