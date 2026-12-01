@@ -152,9 +152,47 @@ public class Admin : User
             Console.WriteLine(u);
         }
     }
-    public User FindUser(User user)
+    public User FindUser()
     {
-        return user;
+        Console.Write("Sök användare - Ange User ID: ");
+        Console.WriteLine();
+        Console.WriteLine("Eller tryck 0 för att avsluta ");
+        int searchedUserId;
+
+        int foundUser;
+
+        while (true)
+        {
+
+            if (int.TryParse(Console.ReadLine(), out searchedUserId))
+            {
+                if(searchedUserId == 0)
+                {
+                    Console.WriteLine("Tryck ENTER för att avsluta");
+                    Console.ReadKey();
+                    Environment.Exit(0);
+                }
+                foreach(User u in _users)
+                {
+                    if(searchedUserId == u.UserId)
+                    {
+                        Console.WriteLine(u);
+                        
+                        return u;
+                        
+                    }
+
+                }
+                Console.WriteLine("Användar ID kunde inte hittas. Försök igen.");
+                
+            }
+            else
+            {
+                Console.WriteLine("Ogiltig inmatning, ange en siffra.");
+                
+            }
+        }
+        
     }
     public override string ToString()
     {
