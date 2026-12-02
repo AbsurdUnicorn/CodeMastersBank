@@ -9,13 +9,16 @@ public class Admin : User
     private BankAccountRegistry _bankAccountRegistry;
 
     private decimal _interestRate;
+
+    private Bank _bank;
     
-    public Admin(string username, string pincode, BankAccountRegistry bankAccountRegistry, List<User> users, decimal interestRate)
+    public Admin(string username, string pincode, BankAccountRegistry bankAccountRegistry, List<User> users, decimal interestRate, Bank bank)
         :base(username, pincode)
     {
         _bankAccountRegistry = bankAccountRegistry;
         _users = users;
         _interestRate = interestRate;
+        _bank = bank;
     }
 
     public void AddCustomer()

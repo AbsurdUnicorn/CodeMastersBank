@@ -10,13 +10,16 @@ public class Customer : User
 
     private BankAccountRegistry _bankAccountRegistry;
 
+    private Bank _bank;
+
     private decimal _interestRate;
     
-    public Customer(string username, string pincode, BankAccountRegistry bankAccountRegistry, decimal interestRate)
+    public Customer(string username, string pincode, BankAccountRegistry bankAccountRegistry, decimal interestRate, Bank bank)
         :base(username, pincode)
     {
         _bankAccountRegistry = bankAccountRegistry;
         _interestRate = interestRate;
+        _bank = bank;
         
     }
 
@@ -351,6 +354,29 @@ public class Customer : User
         }
         
 
+    }
+    public void TakeLoan(decimal amount)
+    {
+        bool loanAccepted = _bank.CanTakeLoan(this, amount);
+
+        if (!loanAccepted)
+        {
+            Console.WriteLine($"Tyvärr, lånet kunde inte beviljas försök igen senare.");
+        }
+        else
+        {
+            BankAccount bankaccount = SelectAccount();
+
+            Loan loan = new Loan(amount, _interestRate);
+
+            decimal loanCost = loan.CalculateInterest();
+
+            Console.WriteLine($"Räntan för lånet kommer kosta {loanCost}{bankaccount.Currency} per år.");
+            Console.WriteLine();
+            Console.WriteLine("Vill du fortfarande genomför lånet?");
+
+
+        }
     }
     public void ShowAccounts()
     {
