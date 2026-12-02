@@ -185,8 +185,89 @@ public class Customer : User
     }
     public void Transfer()
     {
+        if (accounts.Count == 0)
+        {
+            Console.WriteLine("Det finns tyvärr inga konton att visa.");
+            Console.ReadLine();
+            return;
+        }
+
         ShowAccounts();
+
+        Console.WriteLine();
+        Console.Write("Välj konto att överföra från: ");
+        BankAccount fromAccount = SelectAccount();
+        BankAccount destinationAccount;
+        while (true)
+        {
+
+
+            Console.Clear();
+            Console.WriteLine();
+            Console.Write("Välj konto att överföra till: ");
+            destinationAccount = SelectAccount();
+
+
+
+            if (fromAccount == destinationAccount)
+            {
+                Console.WriteLine("Det går inte att överföra från samma konto till samma konto. Försök igen.");
+            }
+
+
+            else if (fromAccount.Currency != destinationAccount.Currency)
+            {
+                Console.WriteLine("Kontona du överför mellan måste ha samma valuta.");
+            }
+            else if (fromAccount.Balance <= 0)
+            {
+                Console.WriteLine("Det finns inga pengar på kontot du försöker överföra från.");
+            }
+            else
+            {
+                break;
+            }
+        }
+        while (true)
+        {
+            Console.Write("Hur mycket vill du överföra?: ");
+
+            if (decimal.TryParse(Console.ReadLine(), out decimal amount))
+            {
+                if(amount > fromAccount.Balance)
+                {
+                    Console.WriteLine("Du kan inte överföra högre belopp än saldot");
+                }
+                else
+                {
+                    bool successfulWithdrawal = fromAccount.Withdraw(amount);
+
+                    if (!successfulWithdrawal)
+                    {
+                        Console.WriteLine("Ogiltigt belopp");
+                    }
+                    else
+                    {
+                        destinationAccount.Deposit(amount);
+                        Console.WriteLine($"Lyckad överföring! Du överförde {amount}{fromAccount.Currency} till {destinationAccount.Name}.\n\nDitt nya saldo: {fromAccount.Balance}{fromAccount.Currency} | {destinationAccount.Balance}{destinationAccount.Currency}");
+                        Console.ReadKey();
+                        break;
+                    }
+                }
+       
+            }
+            else
+            {
+                Console.WriteLine("Du måste ange en siffra.");
+            }
+        }
     }
+
+        
+
+
+
+    
     public void Deposit()
     {
         if (accounts.Count == 0)
