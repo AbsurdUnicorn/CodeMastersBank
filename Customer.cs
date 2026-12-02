@@ -251,8 +251,11 @@ public class Customer : User
                     }
                     else
                     {
+                        fromAccount.Withdraw(amount);
                         destinationAccount.Deposit(amount);
                         Console.WriteLine($"Lyckad överföring! Du överförde {amount}{fromAccount.Currency} till {destinationAccount.Name}.\n\nDitt nya saldo: {fromAccount.Balance}{fromAccount.Currency} | {destinationAccount.Balance}{destinationAccount.Currency}");
+                        Transfer transfer = new Transfer(int.Parse(fromAccount.AccountNumber), int.Parse(destinationAccount.AccountNumber), amount);
+                        TransactionHistory.AddTransfer(transfer);
                         Console.ReadKey();
                         break;
                     }
@@ -365,16 +368,53 @@ public class Customer : User
         }
         else
         {
-            BankAccount bankaccount = SelectAccount();
+            BankAccount bankAccount = SelectAccount();
 
             Loan loan = new Loan(amount, _interestRate);
 
             decimal loanCost = loan.CalculateInterest();
 
-            Console.WriteLine($"Räntan för lånet kommer kosta {loanCost}{bankaccount.Currency} per år.");
+            Console.WriteLine($"Räntan för lånet kommer kosta {loanCost} {bankAccount.Currency} per år.");
             Console.WriteLine();
-            Console.WriteLine("Vill du fortfarande genomför lånet?");
+            Console.WriteLine("Vill du fortfarande genomför lånet? |1: \"Ja\"|2: \"Nej\"");
 
+            bool continueLoan = false;
+
+            while (true)
+            {
+                if (int.TryParse(Console.ReadLine(), out int choice))
+                {
+                    if(choice == 1)
+                    {
+                        continueLoan = true;
+                        break;
+                    }
+                    else if(choice == 2)
+                    {
+                        continueLoan = false;
+                        break;
+                    }
+                    else if(choice < 1 || choice > 2)
+                    {
+                        Console.WriteLine("Du måste ange siffran 1 eller 2");
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("Du måste ange en siffra.");
+                }
+            }
+            if (!continueLoan)
+            {
+                Console.WriteLine("Låneprocessen avslutas");
+                Console.ReadKey();
+            }
+            else
+            {
+                // loan.PayOut(bankAccount,);
+                loans.Add(loan);
+                Console.WriteLine($"Lånet är nu genomfört och beloppet är överfört till {bankAccount.Name}");
+            }
 
         }
     }
@@ -387,6 +427,10 @@ public class Customer : User
             Console.WriteLine($"{accountNumberCounter}:{b.Name} - {b.Balance}{b.Currency}");
             accountNumberCounter++;
         }
+    }
+    public void ShowTransactionHistory()
+    {
+
     }
     public override string ToString()
     {
