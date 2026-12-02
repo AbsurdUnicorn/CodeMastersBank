@@ -105,6 +105,36 @@ public class Customer : User
         RegisterAccount(bankAccount);
     }
 
+    public BankAccount SelectAccount()
+    {
+        Console.Write("Välj konto från listan: ");
+
+        while (true)
+        {
+
+
+            if (int.TryParse(Console.ReadLine(), out int chosenAccount))
+            {
+                int correctIndex = chosenAccount - 1;
+
+                if (correctIndex < 0 || correctIndex >= accounts.Count)
+                {
+                    Console.WriteLine("Det finns ej något konto med det numret");
+                }
+                else
+                {
+                    BankAccount bankAccount = accounts[correctIndex];
+                    Console.WriteLine(bankAccount);
+
+                    return bankAccount;
+                }
+            }
+            else
+            {
+                Console.WriteLine("Ogiltig siffra. Försök igen");
+            }
+        }
+    }
     private void RegisterAccount(BankAccount account)
     {
         accounts.Add(account);
@@ -113,15 +143,91 @@ public class Customer : User
     }
     public void WithDraw()
     {
+        if (accounts.Count == 0)
+        {
+            Console.WriteLine("Det finns tyvärr inga konton att visa.");
+            Console.ReadLine();
+            return;
+        }
 
+        ShowAccounts();
+        Console.WriteLine();
+        Console.Write("Välj konto för att göra uttag: ");
+
+        BankAccount withdrawAccount = SelectAccount();
+
+        Console.Write("Vilket belopp vill du ta ut?: ");
+
+        while (true)
+        {
+
+
+            if (decimal.TryParse(Console.ReadLine(), out decimal amount))
+            {
+                bool successfulWithdrawal = withdrawAccount.Withdraw(amount);
+
+                if (!successfulWithdrawal)
+                {
+                    Console.WriteLine("Ogiltigt belopp");
+                }
+                else
+                {
+                    Console.WriteLine($"Lyckat uttag! Du tog ut {amount}{withdrawAccount.Currency}.\n\nDitt nya saldo: {withdrawAccount.Balance}{withdrawAccount.Currency}");
+                    Console.ReadKey();
+                    break;
+                }
+            }
+            else
+            {
+                Console.WriteLine("Du måste ange en siffra.");
+            }
+        }
     }
     public void Transfer()
     {
-
+        ShowAccounts();
     }
     public void Deposit()
     {
+        if (accounts.Count == 0)
+        {
+            Console.WriteLine("Det finns tyvärr inga konton att visa.");
+            Console.ReadLine();
+            return;
+        }
 
+        ShowAccounts();
+        Console.WriteLine();
+        Console.Write("Välj konto för att göra insättning: ");
+        BankAccount depositAccount = SelectAccount();
+
+        Console.Write("Vilket belopp vill du sätta in?: ");
+
+        while (true)
+        {
+
+
+            if (decimal.TryParse(Console.ReadLine(), out decimal amount))
+            {
+                
+
+                if(amount <= 0)
+                {
+                    Console.WriteLine("För lågt belopp!");
+                }
+                else
+                {
+                    depositAccount.Deposit(amount);
+                    Console.WriteLine($"Lyckat insättning! Du satte in {amount}{depositAccount.Currency}.\n\nDitt nya saldo: {depositAccount.Balance}{depositAccount.Currency}");
+                    Console.ReadKey();
+                    break;
+                }
+            }
+            else
+            {
+                Console.WriteLine("Du måste ange en siffra.");
+            }
+        }
     }
     public void ViewAccount()
     {

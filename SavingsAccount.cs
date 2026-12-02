@@ -30,7 +30,7 @@ public class SavingsAccount : BankAccount
     }
     public override string ToString()
     {
-        BankAccount.ToString();
+        
         return $"{Name} - {Balance}{Currency}\nKontonummer:{AccountNumber}\nRänta:{InterestRate}\n";
     }
 }
