@@ -8,6 +8,12 @@ namespace CodeMastersBank;
 public abstract class User
 {
 
+    //liam requests
+    //user.IsLocked - method so that the user can check if their account is locked or not.
+    //user.FailedAttempts - method so that the user can check how many failed login attempts they have made.
+    //user.CheckPincode - method  so that the user can check if their pincode is correct or not.
+    //user.FailedAttempts++ - method so that the user can increment their failed login attempts by 1.
+
     public string Username { get; private set; }
     private string _pincode;
 

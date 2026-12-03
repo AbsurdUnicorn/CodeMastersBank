@@ -4,6 +4,9 @@ namespace CodeMastersBank;
 
 public class Customer : User
 {
+    // liam requests
+    // customer.ViewAccounts - method so that the customer can view their accounts.
+
     public List<BankAccount> accounts = new List<BankAccount>();
 
     List<Loan> loans = new List<Loan>();
@@ -252,10 +255,10 @@ public class Customer : User
                     else
                     {
                         fromAccount.Withdraw(amount);
-                        destinationAccount.Deposit(amount);
+                        //destinationAccount.Deposit(amount);
                         Console.WriteLine($"Lyckad överföring! Du överförde {amount}{fromAccount.Currency} till {destinationAccount.Name}.\n\nDitt nya saldo: {fromAccount.Balance}{fromAccount.Currency} | {destinationAccount.Balance}{destinationAccount.Currency}");
                         Transfer transfer = new Transfer(int.Parse(fromAccount.AccountNumber), int.Parse(destinationAccount.AccountNumber), amount);
-                        TransactionHistory.AddTransfer(transfer);
+                        //TransactionHistory.AddTransfer(transfer);
                         Console.ReadKey();
                         break;
                     }
