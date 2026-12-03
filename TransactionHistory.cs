@@ -11,7 +11,7 @@ public class TransactionHistory
 
     public static void AddEvent(string description)
     {
-        
+
     }
 
     public static List<Transfer> GetUserTransfers(int userId)
@@ -32,7 +32,7 @@ public class TransactionHistory
         {
             accountNumbers.Add(account.AccountNumber);
         }
-        
+
         // Check all transfers made using users accounts and return them in a list
         List<Transfer> userTransfers = new List<Transfer>();
         foreach (Transfer transfer in transfers)
@@ -45,7 +45,7 @@ public class TransactionHistory
                 }
             }
         }
-        
+
         return userTransfers;
     }
 }

@@ -28,4 +28,9 @@ public class SavingsAccount : BankAccount
 
         return interest;
     }
+    public override string ToString()
+    {
+        
+        return $"{Name} - {Balance}{Currency}\nKontonummer:{AccountNumber}\nRänta:{InterestRate}\n";
+    }
 }

@@ -26,8 +26,11 @@ public abstract class User
         _userIdCounter++;
         _userId = _userIdCounter;
     }
-    
 
+    public override string ToString()
+    {
+        return $"User ID: {_userId}\nAnvändarnamn: {Username}\nRoll: Användare\n";
+    }
 }
 
 
