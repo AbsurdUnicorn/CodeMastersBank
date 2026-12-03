@@ -1,8 +1,10 @@
 using System.Security.Principal;
 
 namespace CodeMastersBank;
-
+// liam requests
+// customer.ViewAccounts - method so that the customer can view their accounts.
 public class Customer : User
+
 {
     public List<BankAccount> accounts = new List<BankAccount>();
 
