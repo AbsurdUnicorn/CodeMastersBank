@@ -1,4 +1,4 @@
-using static CodeMastersBank.User;
+
 
 namespace CodeMastersBank;
 
@@ -71,7 +71,7 @@ public class Admin : User
                 break;
             }
         }
-        _users.Add(new Customer(userUsername, newUserPincode, _bankAccountRegistry, _interestRate));
+        _users.Add(new Customer(userUsername, newUserPincode, _bankAccountRegistry, _interestRate, _bank));
 
     }
     
@@ -138,7 +138,7 @@ public class Admin : User
                 break;
             }
         }
-        Admin admin = new Admin(userUsername, newUserPincode, _bankAccountRegistry, _users, _interestRate);
+        Admin admin = new Admin(userUsername, newUserPincode, _bankAccountRegistry, _users, _interestRate, _bank);
         _users.Add(admin);
     }
 
