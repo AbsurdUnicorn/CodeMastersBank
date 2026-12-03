@@ -7,7 +7,10 @@ public class TransferProcessor
 
     public static void Start()
     {
-        timer = new Timer(_ => ProcessTransfers(), null, TimeSpan.FromMinutes(15), TimeSpan.FromMinutes(15));
+        if (timer == null)
+        {
+            timer = new Timer(_ => ProcessTransfers(), null, TimeSpan.FromMinutes(15), TimeSpan.FromMinutes(15));
+        }
     }
     
     public static void AddTransfer(Transfer transfer)
@@ -21,16 +24,23 @@ public class TransferProcessor
         {
             BankAccount? fromAccount = FindAccount(transfer.FromAccountNum);
             BankAccount? toAccount = FindAccount(transfer.ToAccountNum);
-            
-            if (fromAccount == null || toAccount == null)
+
+            if (fromAccount == null)
             {
-                transfer.Status = "Failed";
+                transfer.Status = "Failed - Could not find Origin account";
                 TransactionHistory.AddTransfer(transfer);
-                continue;
             }
-            else 
+            else if (toAccount == null)
             {
-                transfer.Status = "Processing";
+                fromAccount.Deposit(transfer.Amount);
+                transfer.Status = "Failed - Could not find Receiving account";
+                TransactionHistory.AddTransfer(transfer);
+            }
+            else
+            {
+                toAccount.Deposit(transfer.Amount);
+                transfer.Status = "Completed";
+                TransactionHistory.AddTransfer(transfer);
             }
         }
     }
