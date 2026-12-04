@@ -142,10 +142,53 @@ public class Admin : User
         _users.Add(admin);
     }
 
-    public void DeleteUser(User user)
+    public void DeleteUser()
         
     {
-        
+        Console.Clear();
+        Console.WriteLine("--- Ta bort användare ---");
+        Console.WriteLine();
+        ViewAllUsers();
+
+        while (true)
+        {
+            Console.Write("Ange User ID för användaren som ska tas bort: ");
+
+            if (int.TryParse(Console.ReadLine(), out int userIdInput))
+            {
+                User? userToDelete = null;
+
+                foreach (User u in _users)
+                {
+                    if (userIdInput == u.UserId)
+                    {
+                        userToDelete = u;
+                        break;
+                    }
+
+                }
+                if(userToDelete == null)
+                {
+                    Console.WriteLine("Det finns ingen användare med User ID du angav.");
+                }
+                else if (userToDelete.UserId == this.UserId)
+                {
+                    Console.WriteLine("Du kan inte ta bort samma adminkonto du är på.");
+
+                }
+                else
+                {
+                    Console.WriteLine($"Användare {userToDelete} har tagits bort");
+                    _users.Remove(userToDelete);
+                }
+
+                break;
+            }
+            else
+            {
+                Console.WriteLine("Ogiltig siffra. Försök igen");
+            }
+        }
 
     }
     public void ViewAllUsers()

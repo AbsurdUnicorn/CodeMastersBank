@@ -50,7 +50,6 @@ public abstract class User
         
     }
 
-    
     public bool LogOut()
     {
         return true;
@@ -60,6 +59,7 @@ public abstract class User
         return $"User ID: {_userId}\nAnvändarnamn: {Username}\nRoll: Användare\n";
     }
 }
+    
 
 
 
