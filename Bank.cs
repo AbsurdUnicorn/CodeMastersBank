@@ -18,10 +18,10 @@ public class Bank
     public Bank()
     {
         _accountRegistry = new BankAccountRegistry();
-        users.Add(new Admin("admin", "1234", _accountRegistry, users, InterestRate));
+        users.Add(new Admin("admin", "1234", _accountRegistry, users, InterestRate)); 
 
         // Testsubject
-        users.Add(new Customer("joel", "1111", _accountRegistry, InterestRate));
+        users.Add(new Customer("joel", "1111", _accountRegistry, InterestRate)); 
         users.Add(new Customer("pierr", "2222", _accountRegistry, InterestRate));
         users.Add(new Customer("liam", "3333", _accountRegistry, InterestRate));
         users.Add(new Customer("zandra", "4444", _accountRegistry, InterestRate));
