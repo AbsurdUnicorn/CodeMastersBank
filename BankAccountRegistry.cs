@@ -23,10 +23,11 @@ namespace CodeMastersBank
         public int AccountNumberGenerator()
         {
             Random random = new Random();
-            int randomAccountNumber = random.Next(100000, 1000000);
-            
+
             while (true)
             {
+
+                int randomAccountNumber = random.Next(100000, 1000000);
 
                 bool control = AccountNumberControl(randomAccountNumber);
 

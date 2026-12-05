@@ -212,7 +212,7 @@ public class Customer : User
             return;
         }
 
-        ShowAccounts();
+
 
         Console.WriteLine();
         Console.Write("Välj konto att överföra från: ");
@@ -258,6 +258,10 @@ public class Customer : User
                 {
                     Console.WriteLine("Du kan inte överföra högre belopp än saldot");
                 }
+                else if(amount <= 0)
+                {
+                    Console.WriteLine("Du kan inte överföra belopp under 0");
+                }
                 else
                 {
                     bool successfulWithdrawal = fromAccount.Withdraw(amount);
@@ -270,7 +274,7 @@ public class Customer : User
                     {
                         
                         //destinationAccount.Deposit(amount);
-                        Console.WriteLine($"Lyckad överföring! Du överförde {amount}{fromAccount.Currency} till {destinationAccount.Name}.\n\nDitt nya saldo: {fromAccount.Balance}{fromAccount.Currency} | {destinationAccount.Balance}{destinationAccount.Currency}");
+                        Console.WriteLine($"Överföringen har registrerats och väntar på behandling.");
                         Transfer transfer = new Transfer(fromAccount.AccountNumber, destinationAccount.AccountNumber, amount);
                         TransferProcessor.AddTransfer(transfer);
                         //TransactionHistory.AddTransfer(transfer);

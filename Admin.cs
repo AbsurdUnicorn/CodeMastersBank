@@ -36,6 +36,12 @@ public class Admin : User
 
             userUsername = Console.ReadLine();
 
+            if (userUsername == null || userUsername == "")
+            {
+                Console.WriteLine("Ogiltigt användarnamn");
+                continue;
+            }
+
             bool usernameCheck = IfUsernameExists(userUsername);
 
             if (usernameCheck)
@@ -80,8 +86,11 @@ public class Admin : User
     
     private bool IfUsernameExists(string userUsername)
     {
-        foreach(User u in _users)
+
+        foreach (User u in _users)
         {
+
+
             if(u.Username.Trim().ToLower() == userUsername.Trim().ToLower())
             {
                 
@@ -102,6 +111,12 @@ public class Admin : User
             Console.Write("Skriv in nytt användarnamn: ");
 
             userUsername = Console.ReadLine();
+
+            if (userUsername == null || userUsername == "")
+            {
+                Console.WriteLine("Ogiltigt användarnamn");
+                continue;
+            }
 
             bool usernameCheck = IfUsernameExists(userUsername);
 
