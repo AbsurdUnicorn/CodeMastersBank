@@ -14,13 +14,13 @@ public abstract class User
     public bool IsLocked
     {
         get { return _isLocked; }
-        set { IsLocked = value; }
+        set { _isLocked = value; }
     }
     private int _failedAttempts;
     public int FailedAttempts
     {
         get { return _failedAttempts; }
-        set { FailedAttempts = value; }
+        set { _failedAttempts = value; }
     }
 
     private static int _userIdCounter = 100;

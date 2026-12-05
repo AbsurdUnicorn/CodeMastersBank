@@ -26,7 +26,7 @@ public class Customer : User
         
     }
 
-    private void OpenAccount()
+    public void OpenAccount()
     {
         Console.Clear();
         Console.WriteLine("--- Skapa konto ---");
@@ -85,7 +85,7 @@ public class Customer : User
         Console.WriteLine("--- Skapa sparkonto ---");
         decimal balance = 0;
 
-        string accountNumber = _bankAccountRegistry.AccountNumberGenerator();
+        int accountNumber = _bankAccountRegistry.AccountNumberGenerator();
 
         Console.Write("Välj namn för sparkontot: ");
         string accountName = Console.ReadLine();
@@ -105,7 +105,7 @@ public class Customer : User
         
         decimal balance = 0;
 
-        string accountNumber = _bankAccountRegistry.AccountNumberGenerator();
+        int accountNumber = _bankAccountRegistry.AccountNumberGenerator();
 
         Console.Write("Välj namn för bankkontot: ");
         string accountName = Console.ReadLine();
@@ -271,7 +271,7 @@ public class Customer : User
                         
                         //destinationAccount.Deposit(amount);
                         Console.WriteLine($"Lyckad överföring! Du överförde {amount}{fromAccount.Currency} till {destinationAccount.Name}.\n\nDitt nya saldo: {fromAccount.Balance}{fromAccount.Currency} | {destinationAccount.Balance}{destinationAccount.Currency}");
-                        Transfer transfer = new Transfer(int.Parse(fromAccount.AccountNumber), int.Parse(destinationAccount.AccountNumber), amount);
+                        Transfer transfer = new Transfer(fromAccount.AccountNumber, destinationAccount.AccountNumber, amount);
                         TransferProcessor.AddTransfer(transfer);
                         //TransactionHistory.AddTransfer(transfer);
                         Console.ReadKey();

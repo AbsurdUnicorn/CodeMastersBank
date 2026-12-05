@@ -8,17 +8,20 @@ public class Admin : User
     private List<User> _users;
     private BankAccountRegistry _bankAccountRegistry;
 
+    private ExchangeRate _exchangeRate;
+
     private decimal _interestRate;
 
     private Bank _bank;
     
-    public Admin(string username, string pincode, BankAccountRegistry bankAccountRegistry, List<User> users, decimal interestRate, Bank bank)
+    public Admin(string username, string pincode, BankAccountRegistry bankAccountRegistry, List<User> users, decimal interestRate, Bank bank, ExchangeRate exchangeRate)
         :base(username, pincode)
     {
         _bankAccountRegistry = bankAccountRegistry;
         _users = users;
         _interestRate = interestRate;
         _bank = bank;
+        _exchangeRate = exchangeRate;
     }
 
     public void AddCustomer()
@@ -79,7 +82,7 @@ public class Admin : User
     {
         foreach(User u in _users)
         {
-            if(u.Username == userUsername)
+            if(u.Username.Trim().ToLower() == userUsername.Trim().ToLower())
             {
                 
                 return true;
@@ -138,7 +141,7 @@ public class Admin : User
                 break;
             }
         }
-        Admin admin = new Admin(userUsername, newUserPincode, _bankAccountRegistry, _users, _interestRate, _bank);
+        Admin admin = new Admin(userUsername, newUserPincode, _bankAccountRegistry, _users, _interestRate, _bank, _exchangeRate);
         _users.Add(admin);
     }
 
@@ -178,11 +181,11 @@ public class Admin : User
                 }
                 else
                 {
-                    Console.WriteLine($"Användare {userToDelete} har tagits bort");
+                    Console.WriteLine($"Användare {userToDelete.Username} har tagits bort");
                     _users.Remove(userToDelete);
+                    break;
                 }
 
-                break;
             }
             else
             {
@@ -190,6 +193,7 @@ public class Admin : User
             }
         }
 
+                
     }
     public void ViewAllUsers()
     {
@@ -200,6 +204,9 @@ public class Admin : User
     }
     public User? FindUser()
     {
+        Console.Clear();
+        Console.WriteLine("--- Hitta användare ---");
+        
         Console.Write("Sök användare - Ange User ID: ");
         Console.WriteLine();
         Console.WriteLine("Eller tryck 0 för att avsluta ");
@@ -239,6 +246,33 @@ public class Admin : User
             }
         }
         
+    }
+    public void UpdateExchangeRate()
+    {
+        Console.Clear();
+        Console.WriteLine("--- Uppdatera växelkurs ---");
+
+        Console.Write("Vilken valuta vill du ska uppdateras?(EUR, USD, SEK: ");
+        string currencyInput = Console.ReadLine();
+
+        Console.Write("Bestäm växelkurs valutan ska ha i förhållande till SEK: ");
+        
+        if(decimal.TryParse(Console.ReadLine(), out decimal exchangeRateInput))
+        {
+            try
+            {
+                _exchangeRate.UpdateRate(currencyInput, exchangeRateInput);
+                Console.WriteLine($"Växelkursen för {currencyInput} har uppdaterats!");
+            }
+            catch(ArgumentException ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+        }
+        else
+        {
+            Console.WriteLine("Du måste ange en siffra.");
+        }
     }
     public override string ToString()
     {

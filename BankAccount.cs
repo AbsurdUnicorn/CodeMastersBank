@@ -1,18 +1,18 @@
 namespace CodeMastersBank;
 
 public class BankAccount
-{   
+{
     public string Name { get; set; }
 
     // Private setter for Balance to prevent external modification
     public decimal Balance { get; private set; }
     public string Currency { get; set; }
-    public string AccountNumber { get; set; }
+    public int AccountNumber { get; set; }
 
 
     // Constructor
     public BankAccount(string name, decimal balance,
-                       string currency, string accountNumber)
+                       string currency, int accountNumber)
     {
         Name = name;
         Balance = balance;
@@ -21,7 +21,7 @@ public class BankAccount
     }
 
 
-    
+
     public void Deposit(decimal amount)
     {
         if (amount <= 0)
@@ -33,7 +33,7 @@ public class BankAccount
     }
 
 
-    
+
     public bool Withdraw(decimal amount)
     {
         if (amount <= 0 || amount > Balance)
@@ -43,10 +43,5 @@ public class BankAccount
 
         Balance -= amount;
         return true;
-    }
-    public override string ToString()
-    {
-
-        return $"{Name} - {Balance}{Currency}: {AccountNumber}\n";
     }
 }
