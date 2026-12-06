@@ -1,4 +1,4 @@
-using static CodeMastersBank.User;
+
 
 namespace CodeMastersBank;
 
@@ -8,17 +8,20 @@ public class Admin : User
     private List<User> _users;
     private BankAccountRegistry _bankAccountRegistry;
 
+    private ExchangeRate _exchangeRate;
+
     private decimal _interestRate;
 
     private Bank _bank;
     
-    public Admin(string username, string pincode, BankAccountRegistry bankAccountRegistry, List<User> users, decimal interestRate, Bank bank)
+    public Admin(string username, string pincode, BankAccountRegistry bankAccountRegistry, List<User> users, decimal interestRate, Bank bank, ExchangeRate exchangeRate)
         :base(username, pincode)
     {
         _bankAccountRegistry = bankAccountRegistry;
         _users = users;
         _interestRate = interestRate;
         _bank = bank;
+        _exchangeRate = exchangeRate;
     }
 
     public void AddCustomer()
@@ -32,6 +35,12 @@ public class Admin : User
             Console.Write("Skriv in nytt användarnamn: ");
 
             userUsername = Console.ReadLine();
+
+            if (userUsername == null || userUsername == "")
+            {
+                Console.WriteLine("Ogiltigt användarnamn");
+                continue;
+            }
 
             bool usernameCheck = IfUsernameExists(userUsername);
 
@@ -71,15 +80,18 @@ public class Admin : User
                 break;
             }
         }
-        _users.Add(new Customer(userUsername, newUserPincode, _bankAccountRegistry, _interestRate));
+        _users.Add(new Customer(userUsername, newUserPincode, _bankAccountRegistry, _interestRate, _bank));
 
     }
     
     private bool IfUsernameExists(string userUsername)
     {
-        foreach(User u in _users)
+
+        foreach (User u in _users)
         {
-            if(u.Username == userUsername)
+
+
+            if(u.Username.Trim().ToLower() == userUsername.Trim().ToLower())
             {
                 
                 return true;
@@ -100,6 +112,12 @@ public class Admin : User
 
             userUsername = Console.ReadLine();
 
+            if (userUsername == null || userUsername == "")
+            {
+                Console.WriteLine("Ogiltigt användarnamn");
+                continue;
+            }
+
             bool usernameCheck = IfUsernameExists(userUsername);
 
             if (usernameCheck)
@@ -138,15 +156,59 @@ public class Admin : User
                 break;
             }
         }
-        Admin admin = new Admin(userUsername, newUserPincode, _bankAccountRegistry, _users, _interestRate);
+        Admin admin = new Admin(userUsername, newUserPincode, _bankAccountRegistry, _users, _interestRate, _bank, _exchangeRate);
         _users.Add(admin);
     }
 
-    public void DeleteUser(User user)
+    public void DeleteUser()
         
     {
-        
+        Console.Clear();
+        Console.WriteLine("--- Ta bort användare ---");
+        Console.WriteLine();
+        ViewAllUsers();
 
+        while (true)
+        {
+            Console.Write("Ange User ID för användaren som ska tas bort: ");
+
+            if (int.TryParse(Console.ReadLine(), out int userIdInput))
+            {
+                User? userToDelete = null;
+
+                foreach (User u in _users)
+                {
+                    if (userIdInput == u.UserId)
+                    {
+                        userToDelete = u;
+                        break;
+                    }
+
+                }
+                if(userToDelete == null)
+                {
+                    Console.WriteLine("Det finns ingen användare med User ID du angav.");
+                }
+                else if (userToDelete.UserId == this.UserId)
+                {
+                    Console.WriteLine("Du kan inte ta bort samma adminkonto du är på.");
+
+                }
+                else
+                {
+                    Console.WriteLine($"Användare {userToDelete.Username} har tagits bort");
+                    _users.Remove(userToDelete);
+                    break;
+                }
+
+            }
+            else
+            {
+                Console.WriteLine("Ogiltig siffra. Försök igen");
+            }
+        }
+
+                
     }
     public void ViewAllUsers()
     {
@@ -157,6 +219,9 @@ public class Admin : User
     }
     public User? FindUser()
     {
+        Console.Clear();
+        Console.WriteLine("--- Hitta användare ---");
+        
         Console.Write("Sök användare - Ange User ID: ");
         Console.WriteLine();
         Console.WriteLine("Eller tryck 0 för att avsluta ");
@@ -196,6 +261,33 @@ public class Admin : User
             }
         }
         
+    }
+    public void UpdateExchangeRate()
+    {
+        Console.Clear();
+        Console.WriteLine("--- Uppdatera växelkurs ---");
+
+        Console.Write("Vilken valuta vill du ska uppdateras?(EUR, USD, SEK: ");
+        string currencyInput = Console.ReadLine();
+
+        Console.Write("Bestäm växelkurs valutan ska ha i förhållande till SEK: ");
+        
+        if(decimal.TryParse(Console.ReadLine(), out decimal exchangeRateInput))
+        {
+            try
+            {
+                _exchangeRate.UpdateRate(currencyInput, exchangeRateInput);
+                Console.WriteLine($"Växelkursen för {currencyInput} har uppdaterats!");
+            }
+            catch(ArgumentException ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+        }
+        else
+        {
+            Console.WriteLine("Du måste ange en siffra.");
+        }
     }
     public override string ToString()
     {

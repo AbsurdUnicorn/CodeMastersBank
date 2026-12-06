@@ -2,13 +2,13 @@ namespace CodeMastersBank;
 
 public class SavingsAccount : BankAccount
 {
-    
+
     public decimal InterestRate { get; set; }
 
 
-    
+
     public SavingsAccount(string name, decimal balance,
-                          string currency, string accountNumber,
+                          string currency, int accountNumber,
                           decimal interestRate)
         : base(name, balance, currency, accountNumber)
     {
@@ -27,10 +27,5 @@ public class SavingsAccount : BankAccount
         decimal interest = amount * (InterestRate / 100m);
 
         return interest;
-    }
-    public override string ToString()
-    {
-        
-        return $"{Name} - {Balance}{Currency}\nKontonummer:{AccountNumber}\nRänta:{InterestRate}\n";
     }
 }

@@ -8,11 +8,11 @@ namespace CodeMastersBank
     {
         public List<BankAccount> UserBankAccounts = new List<BankAccount>();
 
-        public bool AccountNumberControl(string temporaryAccountnumber)
+        public bool AccountNumberControl(int temporaryAccountnumber)
         {
-            foreach(BankAccount allBankAccounts in UserBankAccounts)
+            foreach(BankAccount ba in UserBankAccounts)
             {
-                if (allBankAccounts.AccountNumber == temporaryAccountnumber)
+                if (ba.AccountNumber == temporaryAccountnumber)
                 {
                     return true;
                 }
@@ -20,32 +20,25 @@ namespace CodeMastersBank
             }
             return false;
         }
-        public string AccountNumberGenerator()
+        public int AccountNumberGenerator()
         {
+            Random random = new Random();
+
             while (true)
             {
-                Random random = new Random();
+
                 int randomAccountNumber = random.Next(100000, 1000000);
 
-                string accountNumber = randomAccountNumber.ToString();
-
-                bool control = AccountNumberControl(accountNumber);
+                bool control = AccountNumberControl(randomAccountNumber);
 
                 if (!control)
                 {
-                    return accountNumber;
+                    return randomAccountNumber;
                 }
             }
-            
-            
 
-            
         }
 
-
-
     }
-    
-    
 
 }
