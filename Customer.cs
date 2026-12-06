@@ -4,8 +4,7 @@ namespace CodeMastersBank;
 
 public class Customer : User
 {
-    // liam requests
-    // customer.ViewAccounts - method so that the customer can view their accounts.
+
 
     public List<BankAccount> accounts = new List<BankAccount>();
 
@@ -25,7 +24,7 @@ public class Customer : User
         _bank = bank;
         
     }
-
+    // Method for opening new bank accounts.
     public void OpenAccount()
     {
         Console.Clear();
@@ -78,7 +77,7 @@ public class Customer : User
         }
         
     }
-    
+    // Method for creating savings account.
     public void CreateSavingsAccount()
     {
         Console.Clear();
@@ -98,6 +97,7 @@ public class Customer : User
         RegisterAccount(savingsAccount);
 
     }
+    //Method for creating a bank account.
     public void CreateAccount(string currency)
     {
         Console.Clear();
@@ -116,7 +116,7 @@ public class Customer : User
 
         RegisterAccount(bankAccount);
     }
-
+    // Method for selecting bank accounts with the help of index.
     public BankAccount SelectAccount()
     {
         Console.Clear();
@@ -149,12 +149,14 @@ public class Customer : User
             }
         }
     }
+    // Registers bankaccount to the users bank accounts list containing all users bank accounts.
     private void RegisterAccount(BankAccount account)
     {
         accounts.Add(account);
 
         _bankAccountRegistry.UserBankAccounts.Add(account);
     }
+    // Gives the customer the option of withdrawing money from chosen bank account.
     public void WithDraw()
     {
         Console.Clear();
@@ -200,6 +202,7 @@ public class Customer : User
             }
         }
     }
+    // Gives the customer the option of transferring moneyy between users bank accounts.
     public void Transfer()
     {
         Console.Clear();
@@ -295,7 +298,7 @@ public class Customer : User
 
 
 
-    
+    // Gives the customer the option of depositing money into the chosen bankaccount.
     public void Deposit()
     {
         Console.Clear();
@@ -341,6 +344,7 @@ public class Customer : User
             }
         }
     }
+    // This method is used for view details of a chosen bank account.
     public void ViewAccount()
     {
         Console.Clear();
@@ -386,6 +390,7 @@ public class Customer : User
         
 
     }
+    // This method makes it possible for the customer to apply for a loan.
     public void TakeLoan(decimal amount)
     {
         Console.Clear();
@@ -458,6 +463,7 @@ public class Customer : User
 
         }
     }
+    // This method writes out all the bank accounts in a users bank account list.
     public void ShowAccounts()
     {
         int accountNumberCounter = 1;
@@ -468,6 +474,7 @@ public class Customer : User
             accountNumberCounter++;
         }
     }
+    // This method goes through a transfer list containing various transactions and writes them out in the console.
     public void ShowTransactionHistory()
     {
         

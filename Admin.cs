@@ -23,7 +23,7 @@ public class Admin : User
         _bank = bank;
         _exchangeRate = exchangeRate;
     }
-
+    // Method to add new customer objects
     public void AddCustomer()
     {
         string userUsername;
@@ -83,7 +83,7 @@ public class Admin : User
         _users.Add(new Customer(userUsername, newUserPincode, _bankAccountRegistry, _interestRate, _bank));
 
     }
-    
+    // Method to check if username already exists.
     private bool IfUsernameExists(string userUsername)
     {
 
@@ -100,6 +100,7 @@ public class Admin : User
         }
         return false;
     }
+    // Method to add new admin objects.
     public void AddAdmin()
     {
         string userUsername;
@@ -160,6 +161,7 @@ public class Admin : User
         _users.Add(admin);
     }
 
+    // This method is used for deleting userobjects.
     public void DeleteUser()
         
     {
@@ -210,6 +212,7 @@ public class Admin : User
 
                 
     }
+    // ViewAllUsers() goes through the list with all user objects and writes it out in the console.
     public void ViewAllUsers()
     {
         foreach(User u in _users)
@@ -217,6 +220,7 @@ public class Admin : User
             Console.WriteLine(u);
         }
     }
+    // This method is for finding specific user objects with the help of a User ID.
     public User? FindUser()
     {
         Console.Clear();
@@ -262,6 +266,7 @@ public class Admin : User
         }
         
     }
+    // Admins can use this method to update the exchange rate of a currency.
     public void UpdateExchangeRate()
     {
         Console.Clear();

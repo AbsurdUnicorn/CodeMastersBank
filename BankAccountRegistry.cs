@@ -8,6 +8,7 @@ namespace CodeMastersBank
     {
         public List<BankAccount> UserBankAccounts = new List<BankAccount>();
 
+        // AccountNumberControl() Checks if an account number is already taken.
         public bool AccountNumberControl(int temporaryAccountnumber)
         {
             foreach(BankAccount ba in UserBankAccounts)
@@ -20,6 +21,7 @@ namespace CodeMastersBank
             }
             return false;
         }
+        // AccountNumberGenerator() creates a new account number with the help of a random number generator.
         public int AccountNumberGenerator()
         {
             Random random = new Random();

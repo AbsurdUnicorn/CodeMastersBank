@@ -16,6 +16,7 @@ public abstract class User
         get { return _isLocked; }
         set { _isLocked = value; }
     }
+    
     private int _failedAttempts;
     public int FailedAttempts
     {
@@ -37,6 +38,8 @@ public abstract class User
         _userIdCounter++;
         _userId = _userIdCounter;
     }
+
+    // Method that returns a boolean value when the pincode input is right or wrong.
     public bool CheckPincode(string pincode)
     {
         if(pincode != _pincode)
@@ -49,7 +52,7 @@ public abstract class User
         }
         
     }
-
+    // Method returns true to confirm the users decision to log out.
     public bool LogOut()
     {
         return true;
