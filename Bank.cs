@@ -2,34 +2,33 @@ namespace CodeMastersBank;
 
 public class Bank
 {
-    // login attempts
+    
     private const int MaxFailedAttempts = 3;
     private const int LoanMultiplier = 5;
     private const string BaseCurrency = "SEK";
-
-    // all users, including admins and customers / Joel request
-    private List<User> users = new List<User>();
-    private BankAccountRegistry _accountRegistry; // need to be able to find accounts by account number by searching all customers
+    public static List<User> users = new List<User>();
+    private BankAccountRegistry _accountRegistry;
     private Menu menu = new Menu();
-
-    // interest rate
+    private ExchangeRate _exchangeRate = new ExchangeRate();
     public decimal InterestRate { get; } = 1.5m;
 
     public Bank()
     {
-        _accountRegistry = new BankAccountRegistry();
-        users.Add(new Admin("admin", "1234", _accountRegistry, users, InterestRate)); 
+        // Create the account registry and add an admin user
+        _accountRegistry = new BankAccountRegistry(); users.Add(new Admin("admin", "1234", _accountRegistry, users, InterestRate, this, _exchangeRate));
 
-        // Testsubject
-        users.Add(new Customer("joel", "1111", _accountRegistry, InterestRate)); 
-        users.Add(new Customer("pierr", "2222", _accountRegistry, InterestRate));
-        users.Add(new Customer("liam", "3333", _accountRegistry, InterestRate));
-        users.Add(new Customer("zandra", "4444", _accountRegistry, InterestRate));
+        // customer list
+        users.Add(new Customer("joel", "1111", _accountRegistry, InterestRate, this));
+        users.Add(new Customer("pierr", "2222", _accountRegistry, InterestRate, this));
+        users.Add(new Customer("liam", "3333", _accountRegistry, InterestRate, this));
+        users.Add(new Customer("zandra", "4444", _accountRegistry, InterestRate, this));
     }
 
-    // start and show login menu
+    // Starts the bank 
     public void Start()
     {
+        TransferProcessor.Start();
+
         while (true)
         {
             menu.ShowLogo();
@@ -55,7 +54,7 @@ public class Bank
         }
     }
 
-    // kontrolll login.
+    //login checks
     public User? Login(string username, string pincode)
     {
         User? user = FindUser(username);
@@ -66,7 +65,7 @@ public class Bank
             return null;
         }
 
-        if (user.IsLocked) // Error user class
+        if (user.IsLocked)
         {
             menu.ShowMessage("Kontot är låst.", ConsoleColor.Red);
             return null;
@@ -78,18 +77,18 @@ public class Bank
             return null;
         }
 
-        user.FailedAttempts = 0; // error user class
+        user.FailedAttempts = 0;
         menu.ShowMessage($"Välkommen {user.Username}!", ConsoleColor.Green);
         return user;
     }
 
-    // Sant om användarnamnet finns och pinkoden stämmer
+    // Checks if the username and pincode match a user
     public bool ValidateCredentials(string username, string pincode)
     {
         User? user = FindUser(username); return user != null && user.CheckPincode(pincode);
     }
 
-    // Räknar misslyckade försök och låser användaren efter tre
+    // Counts a failed login and locks the account after 3 failed attempts
     public void RegisterFailedLogin(User user)
     {
         user.FailedAttempts++;
@@ -105,38 +104,51 @@ public class Bank
         }
     }
 
-    // Sant om ingen annan har användarnamnet
+    // True if no user has this username
     public bool IsUsernameUnique(string username)
     {
         return FindUser(username) == null;
     }
 
-    // Söker bland alla kunders konton
-    public BankAccount? FindAccount(string accountNumber)
+    // Finds a bank account by account number
+    public BankAccount? FindAccount(int accountNumber)
     {
         return _accountRegistry.UserBankAccounts.FirstOrDefault(account => account.AccountNumber == accountNumber);
     }
 
-    // Summerar kundens saldo i SEK
-    // TODO: räkna om andra valutor när ExchangeRate är klar
+    // Calculates the total balance of a customer in SEK, ignoring accounts with unknown currencies
     public decimal GetTotalBalance(Customer customer)
     {
-        return customer.accounts.Where(account => account.Currency.ToUpper() == BaseCurrency).Sum(account => account.Balance);
+        decimal total = 0;
+
+        foreach (BankAccount account in customer.accounts)
+        {
+            try
+            {
+                total += _exchangeRate.Convert(account.Balance, account.Currency, BaseCurrency); // Convert to SEK and add to the total
+            }
+            catch (ArgumentException)
+            {
+                // Unknown currency: no rate set yet, so this account is not counted
+            }
+        }
+
+        return total;
     }
 
-    // Lånet får vara högst 5 gånger kundens totala saldo
+    // True if the amount is positive and at most 5 times the total balance
     public bool CanTakeLoan(Customer customer, decimal amount)
     {
         return amount > 0 && amount <= GetTotalBalance(customer) * LoanMultiplier;
     }
 
-    // Hittar en användare, oavsett stora eller små bokstäver
+    // Finds a user by username, ignoring lower/upper case
     private User? FindUser(string username)
     {
         return users.FirstOrDefault(user => user.Username.Equals(username, StringComparison.OrdinalIgnoreCase));
     }
 
-    // Visar menyn tills användaren loggar ut
+    // Runs the main menu for the logged-in user
     private void RunSession(User user)
     {
         while (true)
@@ -163,6 +175,7 @@ public class Bank
         }
     }
 
+    // admin menu
     private void HandleAdminChoice(Admin admin, string choice)
     {
         switch (choice)
@@ -171,7 +184,19 @@ public class Bank
                 admin.AddCustomer();
                 break;
             case "2":
+                admin.AddAdmin();
+                break;
             case "3":
+                admin.DeleteUser();
+                break;
+            case "4":
+                admin.UpdateExchangeRate();
+                break;
+            case "5":
+                admin.ViewAllUsers();
+                break;
+            case "6":
+                admin.FindUser();
                 break;
             default:
                 menu.ShowMessage("Ogiltigt val.", ConsoleColor.Red);
@@ -180,21 +205,41 @@ public class Bank
         }
     }
 
+    // customer menu
     private void HandleCustomerChoice(Customer customer, string choice)
     {
         switch (choice)
         {
             case "1":
-                customer.ViewAccounts();
-                break;
-            case "4":
-                customer.CreateSavingsAccount(); // Error need CreateSavingsAccount method in customer class
+                customer.ShowAccounts();
                 break;
             case "2":
+                customer.ViewAccount();
+                break;
             case "3":
+                Console.WriteLine("Valuta (t.ex. SEK):");
+                customer.CreateAccount(menu.ReadChoice().ToUpper());
+                break;
+            case "4":
+                customer.CreateSavingsAccount();
+                break;
             case "5":
+                customer.Transfer();
+                break;
             case "6":
+                // Ask for the amount here because TakeLoan needs it
+                Console.WriteLine("Hur mycket vill du låna?");
+                if (decimal.TryParse(menu.ReadChoice(), out decimal amount))
+                {
+                    customer.TakeLoan(amount);
+                }
+                else
+                {
+                    menu.ShowMessage("Du måste ange en siffra.", ConsoleColor.Red);
+                }
+                break;
             case "7":
+                customer.ShowTransactionHistory();
                 break;
             default:
                 menu.ShowMessage("Ogiltigt val.", ConsoleColor.Red);
