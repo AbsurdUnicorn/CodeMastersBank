@@ -2,17 +2,15 @@ namespace CodeMastersBank;
 
 public class SavingsAccount : BankAccount
 {
-
+    
     public decimal InterestRate { get; set; }
 
 
-    // Constructor for SavingsAccount, calling the base constructor of BankAccount
+    
     public SavingsAccount(string name, decimal balance,
-                          string currency, int accountNumber,
+                          string currency, string accountNumber,
                           decimal interestRate)
         : base(name, balance, currency, accountNumber)
-
-    // Set the interest rate for the savings account
     {
         InterestRate = interestRate;
     }
@@ -26,7 +24,6 @@ public class SavingsAccount : BankAccount
             return 0;
         }
 
-        // Calculate interest based on the amount and interest rate
         decimal interest = amount * (InterestRate / 100m);
 
         return interest;
