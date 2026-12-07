@@ -10,7 +10,7 @@ public class BankAccount
     public int AccountNumber { get; set; }
 
 
-    // Constructor
+    // Constructor to initialize a new bank account with the provided details
     public BankAccount(string name, decimal balance,
                        string currency, int accountNumber)
     {
