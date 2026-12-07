@@ -169,7 +169,7 @@ public class Customer : User
             return;
         }
 
-        ShowAccounts();
+        
         Console.WriteLine();
         Console.Write("Välj konto för att göra uttag: ");
 
