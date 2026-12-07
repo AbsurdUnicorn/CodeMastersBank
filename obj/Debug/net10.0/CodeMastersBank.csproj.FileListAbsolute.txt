@@ -1,0 +1,17 @@
+C:\Users\zandr\source\repos\CodeMastersBank\bin\Debug\net10.0\CodeMastersBank.exe
+C:\Users\zandr\source\repos\CodeMastersBank\bin\Debug\net10.0\CodeMastersBank.deps.json
+C:\Users\zandr\source\repos\CodeMastersBank\bin\Debug\net10.0\CodeMastersBank.runtimeconfig.json
+C:\Users\zandr\source\repos\CodeMastersBank\bin\Debug\net10.0\CodeMastersBank.runtimeconfig.dev.json
+C:\Users\zandr\source\repos\CodeMastersBank\bin\Debug\net10.0\CodeMastersBank.dll
+C:\Users\zandr\source\repos\CodeMastersBank\bin\Debug\net10.0\CodeMastersBank.pdb
+C:\Users\zandr\source\repos\CodeMastersBank\obj\Debug\net10.0\CodeMastersBank.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\zandr\source\repos\CodeMastersBank\obj\Debug\net10.0\CodeMastersBank.AssemblyInfoInputs.cache
+C:\Users\zandr\source\repos\CodeMastersBank\obj\Debug\net10.0\CodeMastersBank.AssemblyInfo.cs
+C:\Users\zandr\source\repos\CodeMastersBank\obj\Debug\net10.0\CodeMastersBank.csproj.CoreCompileInputs.cache
+C:\Users\zandr\source\repos\CodeMastersBank\obj\Debug\net10.0\CodeMastersBank.sourcelink.json
+C:\Users\zandr\source\repos\CodeMastersBank\obj\Debug\net10.0\CodeMastersBank.dll
+C:\Users\zandr\source\repos\CodeMastersBank\obj\Debug\net10.0\refint\CodeMastersBank.dll
+C:\Users\zandr\source\repos\CodeMastersBank\obj\Debug\net10.0\CodeMastersBank.pdb
+C:\Users\zandr\source\repos\CodeMastersBank\obj\Debug\net10.0\CodeMastersBank.genruntimeconfig.cache
+C:\Users\zandr\source\repos\CodeMastersBank\obj\Debug\net10.0\ref\CodeMastersBank.dll
+C:\Users\zandr\source\repos\CodeMastersBank\obj\Debug\net10.0\CodeMast.226C2909.Up2Date
