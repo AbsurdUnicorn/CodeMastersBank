@@ -138,7 +138,7 @@ public class Customer : User
                 else
                 {
                     BankAccount bankAccount = accounts[correctIndex];
-                    Console.WriteLine(bankAccount);
+                    Console.WriteLine($"Konto {bankAccount.Name}: {bankAccount.AccountNumber} har valts från listan.");
 
                     return bankAccount;
                 }
@@ -156,7 +156,7 @@ public class Customer : User
 
         _bankAccountRegistry.UserBankAccounts.Add(account);
     }
-    // Gives the customer the option of withdrawing money from chosen bank account.
+    // Gives the customer the option of withdrawing money from a chosen bank account.
     public void WithDraw()
     {
         Console.Clear();
@@ -276,11 +276,11 @@ public class Customer : User
                     else
                     {
                         
-                        //destinationAccount.Deposit(amount);
                         Console.WriteLine($"Överföringen har registrerats och väntar på behandling.");
+                        
                         Transfer transfer = new Transfer(fromAccount.AccountNumber, destinationAccount.AccountNumber, amount);
                         TransferProcessor.AddTransfer(transfer);
-                        //TransactionHistory.AddTransfer(transfer);
+                        
                         Console.ReadKey();
                         break;
                     }
@@ -311,7 +311,7 @@ public class Customer : User
             return;
         }
 
-        ShowAccounts();
+        
         Console.WriteLine();
         Console.Write("Välj konto för att göra insättning: ");
         BankAccount depositAccount = SelectAccount();
@@ -411,7 +411,7 @@ public class Customer : User
         }
         else
         {
-            ShowAccounts();
+            
             BankAccount bankAccount = SelectAccount();
 
             Loan loan = new Loan(amount, _interestRate);

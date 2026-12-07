@@ -4,8 +4,9 @@ namespace CodeMastersBank;
 
 public class Admin : User
 {
-
+    // List containing all the user accounts
     private List<User> _users;
+    
     private BankAccountRegistry _bankAccountRegistry;
 
     private ExchangeRate _exchangeRate;

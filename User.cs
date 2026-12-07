@@ -11,19 +11,20 @@ public abstract class User
     private string _pincode;
     private bool _isLocked;
 
+    // Saves information about if a user account is locked or not.
     public bool IsLocked
     {
         get { return _isLocked; }
         set { _isLocked = value; }
     }
-    
+    // Saves how many wrong log in attempts the user has.
     private int _failedAttempts;
     public int FailedAttempts
     {
         get { return _failedAttempts; }
         set { _failedAttempts = value; }
     }
-
+    // User ID starts at number 100 and increments by one for every new user account.
     private static int _userIdCounter = 100;
     private int _userId;
     public int UserId
