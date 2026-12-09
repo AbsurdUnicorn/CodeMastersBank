@@ -9,6 +9,11 @@ public class TransactionHistory
         transfers.Add(transfer);
     }
 
+    public static void AddEvent(string description)
+    {
+
+    }
+
     // Gather all transfers related to users accounts and return them as a list
     public static List<Transfer> GetUserTransfers(int userId)
     {

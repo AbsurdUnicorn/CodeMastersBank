@@ -1,18 +1,18 @@
 namespace CodeMastersBank;
 
 public class BankAccount
-{   
+{
     public string Name { get; set; }
 
     // Private setter for Balance to prevent external modification
     public decimal Balance { get; private set; }
     public string Currency { get; set; }
-    public string AccountNumber { get; set; }
+    public int AccountNumber { get; set; }
 
 
-    // Constructor
+    // Constructor to initialize a new bank account with the provided details
     public BankAccount(string name, decimal balance,
-                       string currency, string accountNumber)
+                       string currency, int accountNumber)
     {
         Name = name;
         Balance = balance;
@@ -21,7 +21,7 @@ public class BankAccount
     }
 
 
-    
+    // Deposit method to add funds to the account
     public void Deposit(decimal amount)
     {
         if (amount <= 0)
@@ -33,7 +33,7 @@ public class BankAccount
     }
 
 
-    
+    // Withdraw method to remove funds from the account
     public bool Withdraw(decimal amount)
     {
         if (amount <= 0 || amount > Balance)

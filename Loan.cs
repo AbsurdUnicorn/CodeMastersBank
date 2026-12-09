@@ -14,6 +14,13 @@ public class Loan
         InterestRate = 6.58m;
     }
 
+    // Constructor for Loan with a chosen interest rate
+    public Loan(decimal amount, decimal interestRate)
+    {
+        Amount = amount;
+        InterestRate = interestRate;
+    }
+
 
     // Calculate interest
     public decimal CalculateInterest()
