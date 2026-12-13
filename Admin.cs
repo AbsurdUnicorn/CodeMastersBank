@@ -172,10 +172,15 @@ public class Admin : User
 
         while (true)
         {
-            Console.Write("Ange User ID för användaren som ska tas bort: ");
+            Console.Write("Ange User ID för användaren som ska tas bort (0 = avbryt): ");
 
             if (int.TryParse(Console.ReadLine(), out int userIdInput))
             {
+                if (userIdInput == 0)
+                {
+                    return;
+                }
+
                 User? userToDelete = null;
 
                 foreach (User u in _users)
@@ -272,7 +277,7 @@ public class Admin : User
         Console.Clear();
         Console.WriteLine("--- Uppdatera växelkurs ---");
 
-        Console.Write("Vilken valuta vill du ska uppdateras?(EUR, USD, SEK: ");
+        Console.Write("Vilken valuta vill du ska uppdateras?(EUR, USD, GBP): ");
         string currencyInput = Console.ReadLine();
 
         Console.Write("Bestäm växelkurs valutan ska ha i förhållande till SEK: ");

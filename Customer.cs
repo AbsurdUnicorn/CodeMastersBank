@@ -174,6 +174,11 @@ public class Customer : User
         Console.Write("Välj konto för att göra uttag: ");
 
         BankAccount withdrawAccount = SelectAccount();
+        if (withdrawAccount.Balance <= 0)
+        {
+            Console.WriteLine("Det finns inga pengar på kontot.");
+            return;
+        }
 
         Console.Write("Vilket belopp vill du ta ut?: ");
 

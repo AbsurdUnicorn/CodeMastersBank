@@ -44,6 +44,12 @@ public class ExchangeRate
 
         currency = currency.ToUpper();
 
+        // SEK is the base currency and must always be 1
+        if (currency == "SEK")
+        {
+            throw new ArgumentException("SEK är basvalutan och kan inte ändras.");
+        }
+
         rates[currency] = rate;
 
         LastUpdated = DateTime.Now;
