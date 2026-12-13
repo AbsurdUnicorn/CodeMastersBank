@@ -86,4 +86,9 @@ public class ExchangeRate
         // Round the converted amount to 2 decimal places, using MidpointRounding.AwayFromZero
         return Math.Round(convertedAmount, 2, MidpointRounding.AwayFromZero);
     }
+    
+    public bool HasRate(string? currency)
+    {
+        return !string.IsNullOrWhiteSpace(currency) && rates.ContainsKey(currency.ToUpper());
+    }
 }

@@ -11,16 +11,14 @@ public class BankAccount
 
 
     // Constructor to initialize a new bank account with the provided details
-    public BankAccount(string name, decimal balance,
-                       string currency, int accountNumber)
+    public BankAccount(string name, decimal balance, string currency, int accountNumber)
     {
         Name = name;
         Balance = balance;
         Currency = currency;
         AccountNumber = accountNumber;
     }
-
-
+    
     // Deposit method to add funds to the account
     public void Deposit(decimal amount)
     {
@@ -31,8 +29,7 @@ public class BankAccount
 
         Balance += amount;
     }
-
-
+    
     // Withdraw method to remove funds from the account
     public bool Withdraw(decimal amount)
     {
@@ -43,5 +40,10 @@ public class BankAccount
 
         Balance -= amount;
         return true;
+    }
+    
+    public override string ToString()
+    {
+        return $"{Name} | {AccountNumber} | {Balance} {Currency}";
     }
 }

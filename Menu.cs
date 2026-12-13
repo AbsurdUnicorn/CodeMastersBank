@@ -63,6 +63,8 @@ wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
         Console.WriteLine("5. Gör en överföring");
         Console.WriteLine("6. Ta ett lån");
         Console.WriteLine("7. Visa transaktionshistorik");
+        Console.WriteLine("8. Sätt in pengar");
+        Console.WriteLine("9. Ta ut pengar");
     }
 
     // Menu Admin

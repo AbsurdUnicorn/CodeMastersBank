@@ -9,17 +9,17 @@ public class Bank
     public static List<User> users = new List<User>();
     private BankAccountRegistry _accountRegistry;
     private Menu menu = new Menu();
-    private ExchangeRate _exchangeRate = new ExchangeRate();
+    public static ExchangeRate exchangeRate = new ExchangeRate();
     public decimal InterestRate { get; } = 1.5m;
 
     public Bank()
     {
         // Create the account registry and add an admin user
-        _accountRegistry = new BankAccountRegistry(); users.Add(new Admin("admin", "1234", _accountRegistry, users, InterestRate, this, _exchangeRate));
+        _accountRegistry = new BankAccountRegistry(); users.Add(new Admin("admin", "1234", _accountRegistry, users, InterestRate, this, exchangeRate));
 
         // customer list
         users.Add(new Customer("joel", "1111", _accountRegistry, InterestRate, this));
-        users.Add(new Customer("pierr", "2222", _accountRegistry, InterestRate, this));
+        users.Add(new Customer("pierre", "2222", _accountRegistry, InterestRate, this));
         users.Add(new Customer("liam", "3333", _accountRegistry, InterestRate, this));
         users.Add(new Customer("zandra", "4444", _accountRegistry, InterestRate, this));
     }
@@ -125,7 +125,7 @@ public class Bank
         {
             try
             {
-                total += _exchangeRate.Convert(account.Balance, account.Currency, BaseCurrency); // Convert to SEK and add to the total
+                total += exchangeRate.Convert(account.Balance, account.Currency, BaseCurrency); // Convert to SEK and add to the total
             }
             catch (ArgumentException)
             {
@@ -139,7 +139,9 @@ public class Bank
     // True if the amount is positive and at most 5 times the total balance
     public bool CanTakeLoan(Customer customer, decimal amount)
     {
-        return amount > 0 && amount <= GetTotalBalance(customer) * LoanMultiplier;
+        decimal existingLoans = customer.GetTotalLoans();
+        decimal ownMoney = GetTotalBalance(customer) - existingLoans;
+        return amount > 0 && existingLoans + amount <= ownMoney * LoanMultiplier;
     }
 
     // Finds a user by username, ignoring lower/upper case
@@ -240,6 +242,12 @@ public class Bank
                 break;
             case "7":
                 customer.ShowTransactionHistory();
+                break;
+            case "8":
+                customer.Deposit();
+                break;
+            case "9":
+                customer.Withdraw();
                 break;
             default:
                 menu.ShowMessage("Ogiltigt val.", ConsoleColor.Red);

@@ -4,17 +4,13 @@ namespace CodeMastersBank;
 
 public class Customer : User
 {
-
-
     public List<BankAccount> accounts = new List<BankAccount>();
-
     List<Loan> loans = new List<Loan>();
-
     private BankAccountRegistry _bankAccountRegistry;
-
     private Bank _bank;
-
     private decimal _interestRate;
+    private List<string> _log = new List<string>();
+    
     
     public Customer(string username, string pincode, BankAccountRegistry bankAccountRegistry, decimal interestRate, Bank bank)
         :base(username, pincode)
@@ -22,7 +18,6 @@ public class Customer : User
         _bankAccountRegistry = bankAccountRegistry;
         _interestRate = interestRate;
         _bank = bank;
-        
     }
     // Method for opening new bank accounts.
     public void OpenAccount()
@@ -30,39 +25,37 @@ public class Customer : User
         Console.Clear();
         Console.WriteLine("--- Skapa konto ---");
 
-        int choice = 0;
+        int choice;
         while (true)
         {
             Console.WriteLine($"Vilken kontotyp vill du skapa?\n1: Bankkonto |2: Sparkonto |0: Avsluta");
 
             if (!int.TryParse(Console.ReadLine(), out choice))
             {
-                Console.WriteLine("Ogiltig val! Försök igen.");
+                Console.WriteLine("Ogiltig val! FÃ¶rsÃ¶k igen.");
             }
             else if(choice < 0 || choice > 2) 
             {
-                Console.WriteLine("Ogiltig siffra. Försök igen.");
+                Console.WriteLine("Ogiltig siffra. FÃ¶rsÃ¶k igen.");
             }
             else
             {
                 break;
             }
         }
+        
         switch (choice)
         {
             case 1:
                 {
-                    Console.Write("Välj valuta för det nya kontot: ");
+                    Console.Write("VÃ¤lj valuta fÃ¶r det nya kontot: ");
                     string currency = Console.ReadLine();
-
                     CreateAccount(currency);
-
                     break;
                 }
             case 2:
                 {
                     CreateSavingsAccount();
-
                     break;
                 }
             case 0:
@@ -75,7 +68,6 @@ public class Customer : User
                     break;
                 }
         }
-        
     }
     // Method for creating savings account.
     public void CreateSavingsAccount()
@@ -86,34 +78,42 @@ public class Customer : User
 
         int accountNumber = _bankAccountRegistry.AccountNumberGenerator();
 
-        Console.Write("Välj namn för sparkontot: ");
+        Console.Write("VÃ¤lj namn fÃ¶r sparkontot: ");
         string accountName = Console.ReadLine();
 
-        Console.WriteLine("Välj valuta för kontot: ");
+        Console.WriteLine("VÃ¤lj valuta fÃ¶r kontot: ");
         string currency = Console.ReadLine();
-
+        if (!Bank.exchangeRate.HasRate(currency))
+        {
+            Console.WriteLine("OkÃ¤nd valuta.");
+            return;
+        }
+        
         SavingsAccount savingsAccount = new SavingsAccount(accountName, balance, currency, accountNumber, _interestRate);
 
         RegisterAccount(savingsAccount);
-
     }
+    
     //Method for creating a bank account.
     public void CreateAccount(string currency)
     {
+        if (!Bank.exchangeRate.HasRate(currency))
+        {
+            Console.WriteLine("OkÃ¤nd valuta.");
+            return;
+        }
+        
         Console.Clear();
         Console.WriteLine("--- Skapa bankkonto ---");
         
         decimal balance = 0;
-
+        
         int accountNumber = _bankAccountRegistry.AccountNumberGenerator();
-
-        Console.Write("Välj namn för bankkontot: ");
+        
+        Console.Write("VÃ¤lj namn fÃ¶r bankkontot: ");
         string accountName = Console.ReadLine();
-
-
-
+        
         BankAccount bankAccount = new BankAccount(accountName, balance, currency, accountNumber);
-
         RegisterAccount(bankAccount);
     }
     // Method for selecting bank accounts with the help of index.
@@ -125,15 +125,13 @@ public class Customer : User
 
         while (true)
         {
-
-
             if (int.TryParse(Console.ReadLine(), out int chosenAccount))
             {
                 int correctIndex = chosenAccount - 1;
 
                 if (correctIndex < 0 || correctIndex >= accounts.Count)
                 {
-                    Console.WriteLine("Det finns ej något konto med det numret");
+                    Console.WriteLine("Det finns ej nÃ¥got konto med det numret");
                 }
                 else
                 {
@@ -145,10 +143,11 @@ public class Customer : User
             }
             else
             {
-                Console.WriteLine("Ogiltig siffra. Försök igen");
+                Console.WriteLine("Ogiltig siffra. FÃ¶rsÃ¶k igen");
             }
         }
     }
+    
     // Registers bankaccount to the users bank accounts list containing all users bank accounts.
     private void RegisterAccount(BankAccount account)
     {
@@ -156,22 +155,23 @@ public class Customer : User
 
         _bankAccountRegistry.UserBankAccounts.Add(account);
     }
+    
     // Gives the customer the option of withdrawing money from chosen bank account.
-    public void WithDraw()
+    public void Withdraw()
     {
         Console.Clear();
         Console.WriteLine("--- Uttag ---");
         
         if (accounts.Count == 0)
         {
-            Console.WriteLine("Det finns tyvärr inga konton att visa.");
+            Console.WriteLine("Det finns tyvÃ¤rr inga konton att visa.");
             Console.ReadLine();
             return;
         }
 
         ShowAccounts();
         Console.WriteLine();
-        Console.Write("Välj konto för att göra uttag: ");
+        Console.Write("VÃ¤lj konto fÃ¶r att gÃ¶ra uttag: ");
 
         BankAccount withdrawAccount = SelectAccount();
 
@@ -179,8 +179,6 @@ public class Customer : User
 
         while (true)
         {
-
-
             if (decimal.TryParse(Console.ReadLine(), out decimal amount))
             {
                 bool successfulWithdrawal = withdrawAccount.Withdraw(amount);
@@ -192,13 +190,14 @@ public class Customer : User
                 else
                 {
                     Console.WriteLine($"Lyckat uttag! Du tog ut {amount}{withdrawAccount.Currency}.\n\nDitt nya saldo: {withdrawAccount.Balance}{withdrawAccount.Currency}");
+                    Log($"Uttag: {amount} {withdrawAccount.Currency} frÃ¥n {withdrawAccount.Name}");
                     Console.ReadKey();
                     break;
                 }
             }
             else
             {
-                Console.WriteLine("Du måste ange en siffra.");
+                Console.WriteLine("Du mÃ¥ste ange en siffra.");
             }
         }
     }
@@ -206,64 +205,68 @@ public class Customer : User
     public void Transfer()
     {
         Console.Clear();
-        Console.WriteLine("--- Överföring ---");
+        Console.WriteLine("--- Ã–verfÃ¶ring ---");
         
         if (accounts.Count == 0)
         {
-            Console.WriteLine("Det finns tyvärr inga konton att visa.");
+            Console.WriteLine("Det finns tyvÃ¤rr inga konton att visa.");
             Console.ReadLine();
             return;
         }
-
-
-
+        
         Console.WriteLine();
-        Console.Write("Välj konto att överföra från: ");
+        Console.Write("VÃ¤lj konto att Ã¶verfÃ¶ra frÃ¥n: ");
         BankAccount fromAccount = SelectAccount();
-        BankAccount destinationAccount;
+        if (fromAccount.Balance <= 0)
+        {
+            Console.WriteLine("Det finns inga pengar pÃ¥ kontot.");
+            return;
+        }
+
+        BankAccount? destinationAccount;
         while (true)
         {
+            Console.Write("Kontonummer att Ã¶verfÃ¶ra till (0 = avbryt): ");
 
-
-            Console.Clear();
-            Console.WriteLine();
-            Console.Write("Välj konto att överföra till: ");
-            destinationAccount = SelectAccount();
-
-
-
-            if (fromAccount == destinationAccount)
+            if (!int.TryParse(Console.ReadLine(), out int number))
             {
-                Console.WriteLine("Det går inte att överföra från samma konto till samma konto. Försök igen.");
+                Console.WriteLine("Du mÃ¥ste ange en siffra.");
+                continue;
+            }
+            if (number == 0)
+            {
+                return;
             }
 
+            destinationAccount = _bank.FindAccount(number);
 
-            else if (fromAccount.Currency != destinationAccount.Currency)
+            if (destinationAccount == null)
             {
-                Console.WriteLine("Kontona du överför mellan måste ha samma valuta.");
+                Console.WriteLine("Kontot finns inte.");
             }
-            else if (fromAccount.Balance <= 0)
+            else if (destinationAccount == fromAccount)
             {
-                Console.WriteLine("Det finns inga pengar på kontot du försöker överföra från.");
+                Console.WriteLine("Du kan inte Ã¶verfÃ¶ra till samma konto.");
             }
             else
             {
                 break;
             }
         }
+        
         while (true)
         {
-            Console.Write("Hur mycket vill du överföra?: ");
+            Console.Write("Hur mycket vill du Ã¶verfÃ¶ra?: ");
 
             if (decimal.TryParse(Console.ReadLine(), out decimal amount))
             {
                 if(amount > fromAccount.Balance)
                 {
-                    Console.WriteLine("Du kan inte överföra högre belopp än saldot");
+                    Console.WriteLine("Du kan inte Ã¶verfÃ¶ra hÃ¶gre belopp Ã¤n saldot");
                 }
                 else if(amount <= 0)
                 {
-                    Console.WriteLine("Du kan inte överföra belopp under 0");
+                    Console.WriteLine("Du kan inte Ã¶verfÃ¶ra belopp under 0");
                 }
                 else
                 {
@@ -275,9 +278,8 @@ public class Customer : User
                     }
                     else
                     {
-                        
                         //destinationAccount.Deposit(amount);
-                        Console.WriteLine($"Överföringen har registrerats och väntar på behandling.");
+                        Console.WriteLine("Ã–verfÃ¶ringen har registrerats och vÃ¤ntar pÃ¥ behandling.");
                         Transfer transfer = new Transfer(fromAccount.AccountNumber, destinationAccount.AccountNumber, amount);
                         TransferProcessor.AddTransfer(transfer);
                         //TransactionHistory.AddTransfer(transfer);
@@ -289,61 +291,59 @@ public class Customer : User
             }
             else
             {
-                Console.WriteLine("Du måste ange en siffra.");
+                Console.WriteLine("Du mÃ¥ste ange en siffra.");
             }
         }
     }
-
-        
-
-
 
     // Gives the customer the option of depositing money into the chosen bankaccount.
     public void Deposit()
     {
         Console.Clear();
-        Console.WriteLine("--- Insättning ---");
+        Console.WriteLine("--- InsÃ¤ttning ---");
         
         if (accounts.Count == 0)
         {
-            Console.WriteLine("Det finns tyvärr inga konton att visa.");
+            Console.WriteLine("Det finns tyvÃ¤rr inga konton att visa.");
             Console.ReadLine();
             return;
         }
 
         ShowAccounts();
         Console.WriteLine();
-        Console.Write("Välj konto för att göra insättning: ");
+        Console.Write("VÃ¤lj konto fÃ¶r att gÃ¶ra insÃ¤ttning: ");
         BankAccount depositAccount = SelectAccount();
 
-        Console.Write("Vilket belopp vill du sätta in?: ");
+        Console.Write("Vilket belopp vill du sÃ¤tta in?: ");
 
         while (true)
         {
-
-
             if (decimal.TryParse(Console.ReadLine(), out decimal amount))
             {
-                
-
                 if(amount <= 0)
                 {
-                    Console.WriteLine("För lågt belopp!");
+                    Console.WriteLine("FÃ¶r lÃ¥gt belopp!");
                 }
                 else
                 {
                     depositAccount.Deposit(amount);
-                    Console.WriteLine($"Lyckat insättning! Du satte in {amount}{depositAccount.Currency}.\n\nDitt nya saldo: {depositAccount.Balance}{depositAccount.Currency}");
+                    Log($"InsÃ¤ttning: {amount} {depositAccount.Currency} till {depositAccount.Name}");
+                    Console.WriteLine($"Lyckat insÃ¤ttning! Du satte in {amount}{depositAccount.Currency}.\n\nDitt nya saldo: {depositAccount.Balance}{depositAccount.Currency}");
+                    if (depositAccount is SavingsAccount savings)
+                    {
+                        Console.WriteLine($"RÃ¤nta: {savings.CalculateInterest(amount)} {savings.Currency} per Ã¥r.");
+                    }
                     Console.ReadKey();
                     break;
                 }
             }
             else
             {
-                Console.WriteLine("Du måste ange en siffra.");
+                Console.WriteLine("Du mÃ¥ste ange en siffra.");
             }
         }
     }
+    
     // This method is used for view details of a chosen bank account.
     public void ViewAccount()
     {
@@ -352,53 +352,49 @@ public class Customer : User
 
         if (accounts.Count == 0)
         {
-            Console.WriteLine("Det finns tyvärr inga konton att visa.");
+            Console.WriteLine("Det finns tyvÃ¤rr inga konton att visa.");
             Console.ReadLine();
             return;
         }
 
-        Console.WriteLine($"Välj konto:\n");
+        Console.WriteLine($"VÃ¤lj konto:\n");
         ShowAccounts();
 
         while (true)
         {
-
-
             if (int.TryParse(Console.ReadLine(), out int chosenAccount))
             {
                 int correctIndex = chosenAccount - 1;
                 
                 if(correctIndex < 0 || correctIndex >= accounts.Count)
                 {
-                    Console.WriteLine("Det finns ej något konto med det numret");
+                    Console.WriteLine("Det finns ej nÃ¥got konto med det numret");
                 }
                 else
                 {
                     BankAccount bankAccount = accounts[correctIndex];
                     Console.WriteLine(bankAccount);
                     Console.WriteLine();
-                    Console.WriteLine("Tryck ENTER för att avsluta.");
+                    Console.WriteLine("Tryck ENTER fÃ¶r att avsluta.");
                     Console.ReadLine();
                     break;
                 }
             }
             else
             {
-                Console.WriteLine("Ogiltig siffra. Försök igen");
+                Console.WriteLine("Ogiltig siffra. FÃ¶rsÃ¶k igen");
             }
         }
-        
-
     }
     // This method makes it possible for the customer to apply for a loan.
     public void TakeLoan(decimal amount)
     {
         Console.Clear();
-        Console.WriteLine("--- Ansök om lån ---");
+        Console.WriteLine("--- AnsÃ¶k om lÃ¥n ---");
 
         if (accounts.Count == 0)
         {
-            Console.WriteLine("Det finns tyvärr inga konton att visa.");
+            Console.WriteLine("Det finns tyvÃ¤rr inga konton att visa.");
 
             return;
         }
@@ -407,20 +403,20 @@ public class Customer : User
 
         if (!loanAccepted)
         {
-            Console.WriteLine($"Tyvärr, lånet kunde inte beviljas försök igen senare.");
+            Console.WriteLine("TyvÃ¤rr, lÃ¥net kunde inte beviljas fÃ¶rsÃ¶k igen senare.");
         }
         else
         {
             ShowAccounts();
             BankAccount bankAccount = SelectAccount();
 
-            Loan loan = new Loan(amount, _interestRate);
+            Loan loan = new Loan(amount);
 
             decimal loanCost = loan.CalculateInterest();
 
-            Console.WriteLine($"Räntan för lånet kommer kosta {loanCost} {bankAccount.Currency} per år.");
+            Console.WriteLine($"RÃ¤ntan fÃ¶r lÃ¥net kommer kosta {loanCost} SEK per Ã¥r.");
             Console.WriteLine();
-            Console.WriteLine("Vill du fortfarande genomför lånet? |1: \"Ja\"|2: \"Nej\"");
+            Console.WriteLine("Vill du fortfarande genomfÃ¶r lÃ¥net? |1: \"Ja\"|2: \"Nej\"");
 
             bool continueLoan = false;
 
@@ -440,17 +436,17 @@ public class Customer : User
                     }
                     else if(choice < 1 || choice > 2)
                     {
-                        Console.WriteLine("Du måste ange siffran 1 eller 2");
+                        Console.WriteLine("Du mÃ¥ste ange siffran 1 eller 2");
                     }
                 }
                 else
                 {
-                    Console.WriteLine("Du måste ange en siffra.");
+                    Console.WriteLine("Du mÃ¥ste ange en siffra.");
                 }
             }
             if (!continueLoan)
             {
-                Console.WriteLine("Låneprocessen avslutas");
+                Console.WriteLine("LÃ¥neprocessen avslutas");
 
             }
             else
@@ -458,11 +454,13 @@ public class Customer : User
                 TransactionHistory transactionHistory = new TransactionHistory();
                 loan.PayOut(bankAccount, transactionHistory);
                 loans.Add(loan);
-                Console.WriteLine($"Lånet är nu genomfört och beloppet är överfört till {bankAccount.Name}");
+                Log($"LÃ¥n: {amount} SEK till {bankAccount.Name}");
+                Console.WriteLine($"LÃ¥net Ã¤r nu genomfÃ¶rt och beloppet Ã¤r Ã¶verfÃ¶rt till {bankAccount.Name}");
             }
 
         }
     }
+    
     // This method writes out all the bank accounts in a users bank account list.
     public void ShowAccounts()
     {
@@ -474,28 +472,43 @@ public class Customer : User
             accountNumberCounter++;
         }
     }
+    
     // This method goes through a transfer list containing various transactions and writes them out in the console.
     public void ShowTransactionHistory()
     {
+        foreach (string entry in _log)
+        {
+            Console.WriteLine(entry);
+        }
         
         List<Transfer> transactions = TransactionHistory.GetUserTransfers(UserId);
         int listCounter = 1;
 
-        if (transactions.Count == 0)
+        if (transactions.Count == 0 && _log.Count == 0)
         {
             Console.WriteLine("Det finns inga transaktioner att visa");
             return;
         }
-
-
+        
         foreach (Transfer transfers in transactions)
         {
-            Console.WriteLine($"--- Transaktion {listCounter} ---\nFrån konto: {transfers.FromAccountNum}\nBelopp: {transfers.Amount} {transfers.FromCurrency}\nStatus: {transfers.Status}\nDatum: {transfers.Date}");
+            Console.WriteLine($"--- Transaktion {listCounter} ---\nFrÃ¥n konto: {transfers.FromAccountNum}\nBelopp: {transfers.Amount} {transfers.FromCurrency}\nStatus: {transfers.Status}\nDatum: {transfers.Date}\nTill konto: {transfers.ToAccountNum}");
             listCounter++;
         }
     }
+    
     public override string ToString()
     {
-        return $"User ID: {UserId}\nAnvändarnamn: {Username}\nRoll: Kund\n";
+        return $"User ID: {UserId}\nAnvÃ¤ndarnamn: {Username}\nRoll: Kund\n";
+    }
+    
+    public decimal GetTotalLoans()
+    {
+        return loans.Sum(loan => loan.Amount);
+    }
+    
+    private void Log(string text)
+    {
+        _log.Add($"{DateTime.Now:g} - {text}");
     }
 }

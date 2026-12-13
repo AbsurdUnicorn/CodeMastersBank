@@ -32,7 +32,6 @@ public class Loan
     // Pay out loan to a bank account and register in transaction history
     public void PayOut(BankAccount account, TransactionHistory history)
     {
-        account.Deposit(Amount);
-
+        account.Deposit(Bank.exchangeRate.Convert(Amount, "SEK", account.Currency));
     }
 }

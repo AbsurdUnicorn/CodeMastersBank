@@ -38,8 +38,18 @@ public class TransferProcessor
             }
             else
             {
-                toAccount.Deposit(transfer.Amount);
-                transfer.Status = "Completed";
+                try
+                {
+                    decimal convertedAmount = Bank.exchangeRate.Convert(transfer.Amount, fromAccount.Currency, toAccount.Currency);
+
+                    toAccount.Deposit(convertedAmount);
+                    transfer.Status = "Completed";
+                }
+                catch (KeyNotFoundException)
+                {
+                    fromAccount.Deposit(transfer.Amount); // refund the sender
+                    transfer.Status = "Failed - No exchange rate for currency";
+                }
                 TransactionHistory.AddTransfer(transfer);
             }
         }
